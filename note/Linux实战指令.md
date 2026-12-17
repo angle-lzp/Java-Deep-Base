@@ -286,6 +286,9 @@ find . -maxdepth 1 -type f | wc -l
 
 #### 24.切换wifi
 ```shell
+# 查看当前连接的WiFi（IN-USE列中的*表示当前连接）
+nmcli -f IN-USE,SSID,DEVICE dev wifi
+
 # 如果WiFi隐藏
 nmcli dev wifi connect "TTiDG-EM" password "123456" hidden yes
 
@@ -410,6 +413,46 @@ sudo passwd -S angelo
 - 输入密码时终端不会显示字符，这是正常现象。
 - 建议使用包含大小写字母、数字和特殊字符的强密码。
 ```
+
+#### 30.安装、更新、卸载RPM软件包
+##### 30.1.问题：RHEL 9 YUM 软件仓库配置异常
+```text
+Updating Subscription Management repositories.
+Unable to read consumer identity
+ 
+This system is not registered with an entitlement server. You can use "rhc" or "subscription-manager" to register.
+ 
+REHL 9 - BaseOS                                                                             151 MB/s | 2.0 MB     00:00    
+Errors during downloading metadata for repository 'BaseOS':
+  - Downloading successful, but checksum doesn't match. Calculated: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855(sha256)  Expected: b697151283a3119d20471d159983e72128e1cceb9ce1c7480e7bd8169fdd828a(sha256) 
+Error: Failed to download metadata for repo 'BaseOS': Yum repo downloading error: Downloading error(s): repodata/b697151283a3119d20471d159983e72128e1cceb9ce1c7480e7bd8169fdd828a-productid.gz - Cannot download, all mirrors were already tried without success
+```
+**解决方案**
+```shell
+cd /etc/yum.repos.d
+
+mkdir /etc/yum.repos.d/backup
+
+mv * /etc/yum.repos.d/backup
+
+# 将prod.repo单独放到yum.repos.d目录下即可
+cp /etc/yum.repos.d/backup/prod.repo /etc/yum.repos.d/
+```
+
+* 案例1：升级mdatp
+```shell
+# rhel 9.* 版本执行如下指令出现
+sudo yum update mdatp -y
+
+# 提示如上的问题，说校验不通过
+# 其实就是本地仓库注册除了问题
+# 按如上的方式进行解决即可
+
+# 临时解决方式（但如果是上面的问题，执行下面的解决方案也是没有用的）
+dnf update mdatp --disablerepo="*" --enablerepo="packages-Microsoft-com-prod"
+
+```
+
 
 ### 安装Oracle Instant Client
 
