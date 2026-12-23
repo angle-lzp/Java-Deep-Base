@@ -305,7 +305,7 @@ nmcli dev wifi rescan
 # 第三步：显示WiFi列表
 nmcli dev wifi list 
 
-# 第四步：连接WiFi
+# 第四步：连接WiFi TTiDG-EM123,TTiservice123
 nmcli dev wifi connect "TTiDG-EM" password "123456"
 ```
 
@@ -452,6 +452,22 @@ sudo yum update mdatp -y
 dnf update mdatp --disablerepo="*" --enablerepo="packages-Microsoft-com-prod"
 
 ```
+
+#### 31.tmux 会话管理
+
+```shell
+# 创建一个新的 tmux 会话，upgrade 为会话名称
+tmux new -s upgrade
+
+# 进入或恢复已存在的 tmux 会话，upgrade 为会话名称
+tmux attach -t upgrade
+```
+##### 31.1.tmux 常用快捷键（SecureCRT）
+
+- **暂时退出会话但保持任务运行**：依次按 `Ctrl+b`，再按 `d`（不是同时按）。之后可用 `tmux attach -t upgrade` 重新进入。
+- **彻底退出会话**：在 tmux 中输入 `exit` 或按 `Ctrl+d`。如果这是会话中最后一个 shell，会话也会结束。
+- **切换到上一个使用的会话**：依次按 `Ctrl+b`，再按大写 `L`。
+- **切换到窗口 0**：依次按 `Ctrl+b`，再按 `0`。这是切换当前会话中的窗口，不是切换会话。
 
 
 ### 安装Oracle Instant Client
