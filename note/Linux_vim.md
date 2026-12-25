@@ -74,6 +74,9 @@
 |--------|------|
 | `/pattern` | 向下查找 pattern |
 | `?pattern` | 向上查找 pattern |
+| `:noh` | 搜索后会高亮，使用这个可以临时取消高亮 |
+| `:set hlsearch ` | 开启搜索高亮 |
+| `:set nohlsearch` | 关闭搜索高亮 |
 | `n` | 跳至下一个匹配 |
 | `N` | 跳至上一个匹配 |
 | `:s/old/new` | 替换当前行第一个 old 为 new |

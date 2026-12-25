@@ -469,6 +469,31 @@ tmux attach -t upgrade
 - **切换到上一个使用的会话**：依次按 `Ctrl+b`，再按大写 `L`。
 - **切换到窗口 0**：依次按 `Ctrl+b`，再按 `0`。这是切换当前会话中的窗口，不是切换会话。
 
+#### 32.创建自签名证书、crt,key,p12
+##### 32.1.如下生成的p12证书可用于nifi配置https访问
+```shell
+# apptest01.uk.global.net 域名：修改成自己对应的域名
+# IP:12.238.46.91 IP:修改成自己对应的IP
+# 配置了上面两个那么访问的时候域名和IP都可以通过https访问
+sudo openssl req -x509 -newkey rsa:3072 -sha256 -days 3650 -nodes \
+  -subj "/C=VN/CN=vnsiotapptest01.vn.globaltti.net" \
+  -addext "subjectAltName=DNS:apptest01.uk.global.net,IP:12.238.46.91" \
+  -keyout server.key -out server.crt
+
+# 生成Nifi需要的p12文件
+sudo openssl pkcs12 -export -name nifi-https \
+  -in server.crt -inkey server.key \
+  -out "./nifi-https.p12"
+
+# 通过Java查看证书信息
+sudo "$JAVA_HOME/bin/keytool" -list -v -storetype PKCS12 -keystore "./nifi-https.p12"
+
+# 添加443端口转发（小提示：只有 1024 以下的端口（比如 443）才需要 root 或转发，大于1024的prot 不受这个限制）
+sudo firewall-cmd --permanent --add-forward-port=port=443:proto=tcp:toport=9443
+sudo firewall-cmd --reload
+sudo firewall-cmd --list-forward-ports
+```
+
 
 ### 安装Oracle Instant Client
 
