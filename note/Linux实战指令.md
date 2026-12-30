@@ -494,6 +494,36 @@ sudo firewall-cmd --reload
 sudo firewall-cmd --list-forward-ports
 ```
 
+#### 33.查询MAC地址
+```shell
+# 1. 查看主机名称
+hostname
+
+# 2. 查看所有网络接口及其 MAC 地址
+ip -br link
+
+# 3. 查看所有网络接口及其 IP 地址
+ip -br addr
+
+# 4. 查看有线网卡的永久 MAC 地址
+sudo ethtool -P enP7s7
+
+# 5. 查看无线网卡的永久 MAC 地址
+sudo ethtool -P wlP9s9
+
+# 6. 查看有线网卡的详细信息
+ip link show enP7s7
+
+# 7. 查看 NetworkManager 管理的网络设备
+nmcli device status
+
+# 8. 查看当前网络连接配置
+nmcli connection show
+
+# 9. 查看有线网卡当前 MAC 及关联的连接
+nmcli -f GENERAL.HWADDR,GENERAL.CONNECTION device show enP7s7
+```
+
 
 ### 安装Oracle Instant Client
 
